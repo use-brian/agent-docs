@@ -70,8 +70,7 @@ and held histories remain protected. Separate topics do not share context.
 On updated servers, `readChatHistory` starts with the recent retained messages
 before the incoming Telegram message and checks for the exact retained quote.
 An unavailable quote is identified in the result. Brian can follow `nextCursor` as `cursor` for earlier pages of the same
-authorized transcript in the same turn. To load referenced material, full history or additional tools,
-Brian explicitly requests full mode. The original audience and access remain
+authorized transcript in the same turn. After Brian reads the quoted message, it can open a public link in that text when web reading is available in the chat. Brian requests full mode for attachments, complete history or additional tools. The original audience and access remain
 current through model dispatch and Telegram send attempts. In a verified
 workspace group, following a cursor also checks the original sender link, bot
 connection and live turn.
