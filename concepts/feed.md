@@ -62,7 +62,7 @@ Finish the connected or manual path and keep a real receipt.
 
 1. For a connected destination, inspect the publish result and its actual post URL. Reconcile an uncertain result before trying again.
 2. For a manual destination, copy or export the approved content and publish it in that platform yourself.
-3. Return to Feed and use Mark as posted with the actual public URL. For a LinkedIn newsletter, prepare and upload the edition manually before recording its URL.
+3. Return to Feed and record the actual public URL. For a LinkedIn article or newsletter edition, choose Mark published and enter the LinkedIn article URL.
 
 **What to check:** A posted receipt points to the real publication. Export, calendar placement and a ready draft do not count as a successful publish.
 
@@ -123,10 +123,10 @@ For a supported connected account, an owner or admin connects it in that channel
 |---|---|
 | Threads and X | Managed publishing for supported formats with a connected account. OSS can use an approved paid Feed Cloud Link. X supports a post or an ordered thread. |
 | Instagram and XHS | Plan, draft, review, and copy for manual posting. Creating a draft does not connect an account or enable API publishing. |
-| LinkedIn | Draft posts, link posts, or newsletter editions. Personal and company Page destinations are separate. Managed post delivery appears only when the deployment and account have the required capability; use the available status in Feed. |
+| LinkedIn | Draft posts, link posts, standalone articles, or newsletter editions. Feed shows managed delivery when the deployment and selected personal profile or company Page support it. |
 | Email | Write and preview campaign emails. Sending requires an authorized SMTP sender, an approved audience and revision, and enabled delivery. |
 
-LinkedIn newsletter editions use Prepare for LinkedIn and a manual editor handoff. Copy or export the content, upload the supplied images in LinkedIn, then record the actual edition URL. An export is not a publication receipt. Any follow-up link post is a separate draft and approval.
+LinkedIn articles and newsletter editions use Prepare for LinkedIn. Paste the formatted body into the LinkedIn editor with its headline, then upload the cover and inline images. Return to Feed and choose Mark published to record the LinkedIn article URL. Create and approve any follow-up link post separately.
 
 Feed Cloud Link lets an OSS workspace use paid hosted provider services while keeping its brain and drafts locally. A hosted owner or admin approves the link and its destination workspace. Authorized publishing content and media go to the hosted service; social account credentials stay there. Revoking the link stops managed access without removing the local manual workflow.
 
