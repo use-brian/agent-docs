@@ -69,11 +69,18 @@ and held histories remain protected. Separate topics do not share context.
 
 On updated servers, `readChatHistory` starts with the recent retained messages
 before the incoming Telegram message and checks for the exact retained quote.
-An unavailable quote is identified in the result. Brian can follow `nextCursor` as `cursor` for earlier pages of the same
-authorized transcript in the same turn. After Brian reads the quoted message, it can open a public link in that text when web reading is available in the chat. Brian requests full mode for attachments, complete history or additional tools. The original audience and access remain
-current through model dispatch and Telegram send attempts. In a verified
-workspace group, following a cursor also checks the original sender link, bot
-connection and live turn.
+An unavailable quote is identified in the result. When an earlier reference
+such as “my prior request” remains unclear, Brian follows `nextCursor` as
+`cursor` through the authorized transcript in the same turn, even after an
+empty page. If the text scan ends without resolving the reference, Brian says
+what it could verify or asks for a detail that identifies the exchange. After
+reading the quoted message, Brian can open a public link in that text when web
+reading is available in the chat. When a request needs an attachment, other
+referenced material beyond text, the conversation as a whole, or a missing
+tool, Brian requests full context for that specific dependency.
+The original audience and access remain current through model dispatch and
+Telegram send attempts. In a verified workspace group, following a cursor
+also checks the original sender link, bot connection and live turn.
 
 When the self-hosted archive is enabled, a linked sender can list or search
 personal archived conversations in a direct chat with the bot without loading

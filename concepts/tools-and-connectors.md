@@ -46,7 +46,17 @@ Run an assistant request at a chosen time and destination.
 
 **What to check:** A scheduled job runs an assistant turn and may consume credits. A task due date only tracks a commitment; it does not create a timer.
 
-Brian can answer a self-contained chat message immediately. For a follow-up or an action, Brian can use `readChatHistory` to load permitted conversation context and discover tools during the same turn. The progress label is **Checking chat history**. On Telegram, read the retained quote first. A link supplied in the current message or found in an accessible quote can be opened directly with an available public lookup tool. Full mode provides attachments, complete history or additional tools. The actor and destination determine which history and tools are available. Connector actions keep their configured approval requirements.
+Brian can answer a self-contained chat message immediately. For a follow-up or
+an action, Brian can use `readChatHistory` to load permitted conversation context
+and discover tools during the same turn. The progress label is **Checking chat
+history**. On Telegram, the first page includes the retained quote when
+available. A link supplied in the current message or found in an accessible
+quote can be opened directly with an available public lookup tool. For
+unresolved references to earlier dialogue, follow the text cursor. Full context
+provides attachments, other referenced material beyond text, complete history
+or additional tools. The actor and destination determine which history and
+tools are available. Connector actions keep their configured approval
+requirements. [Telegram history](channels.md#telegram-byo-bot)
 
 ## Everyday workflow
 
