@@ -77,7 +77,7 @@ what it could verify or asks for a detail that identifies the exchange. After
 reading the quoted message, Brian can open a public link in that text when web
 reading is available in the chat. When a request needs an attachment, other
 referenced material beyond text, the conversation as a whole, or a missing
-tool, Brian requests full context for that specific dependency.
+tool, Brian requests full context for that specific dependency. In groups that save only text and attachment placeholders, Brian can use an earlier caption or description. To have Brian inspect the original photo or file, attach it directly to a message with your question.
 The original audience and access remain current through model dispatch and
 Telegram send attempts. In a verified workspace group, following a cursor
 also checks the original sender link, bot connection and live turn.
