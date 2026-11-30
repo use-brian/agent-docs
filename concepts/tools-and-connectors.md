@@ -578,3 +578,5 @@ Country and language are provider preferences, not universal content guarantees.
 Domain restrictions differ from `trackDomains`, which only measures ranking.
 All queries in an exact-provider panel receive the same filters. These additions
 are pending deployment; inspect the current runtime tool schema before using them.
+
+Ordinary chat shares a four-query allowance across its workers. Identical calls in the same run can reuse an earlier result. An exact-provider panel must fit the remaining query allowance and runs intact. An oversized panel leaves every remaining slot available for a smaller request. After the allowance is spent, use the gathered results to answer or ask for the missing source link. Research and unattended measurement workflows use their configured budgets. This change is pending deployment.
