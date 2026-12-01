@@ -46,6 +46,8 @@ Run an assistant request at a chosen time and destination.
 
 **What to check:** A scheduled job runs an assistant turn and may consume credits. A task due date only tracks a commitment; it does not create a timer.
 
+On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can request. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared recorded topic, direct someone asking for their personal chat archive to their linked private chat. The topic's audience limit gives no information about the live connection.
+
 Brian can answer a self-contained chat message immediately. For a follow-up or
 an action, Brian can use `readChatHistory` to load permitted conversation context
 and discover tools during the same turn. The progress label is **Checking chat
