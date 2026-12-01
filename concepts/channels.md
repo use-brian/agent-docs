@@ -30,6 +30,17 @@ Provider-authenticated Stop/cancel can still stop an existing turn in its exact 
 | WeChat desktop (self-host) | Personal-account bridge | @-mention in groups | Yes | Custom-channel token + QR scan |
 | Assistant email | Provisioned inbox | Email threads | N/A | Managed AgentMail or BYO key |
 
+### Archive Microsoft Teams group chats
+
+In Studio, open the Microsoft Teams connector and choose **Connect for chat
+archiving only**. For guest access through a multitenant app, enter the client
+organization's Directory (tenant) ID before signing in. Under **Archive chats**,
+select the group chats you want. Enable **Include existing messages when adding
+a chat** to import the history your account can read. Capture continues
+while the connection has access. Removing a chat from the selection stops new
+capture and retains the messages already archived. This uses Microsoft Graph
+delegated access and works without installing the Brian bot in the chat.
+
 ## Web
 
 Chat in the app at `app.usebrian.ai`. Always on, no setup. Streaming responses, file uploads, voice input.
