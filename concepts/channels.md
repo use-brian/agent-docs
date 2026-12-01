@@ -32,14 +32,16 @@ Provider-authenticated Stop/cancel can still stop an existing turn in its exact 
 
 ### Archive Microsoft Teams group chats
 
-In Studio, open the Microsoft Teams connector and choose **Connect for chat
-archiving only**. For guest access through a multitenant app, enter the client
-organization's Directory (tenant) ID before signing in. Under **Archive chats**,
-select the group chats you want. Enable **Include existing messages when adding
-a chat** to import the history your account can read. Capture continues
-while the connection has access. Removing a chat from the selection stops new
-capture and retains the messages already archived. This uses Microsoft Graph
-delegated access and works without installing the Brian bot in the chat.
+Open the self-hosted message store’s **Archive sources** page at `/archive/`.
+Choose the Microsoft Teams source your operator configured, then connect the work
+account that can read your client’s chats. For guest access the operator sets
+the source’s directory to the client’s Entra tenant before you sign in.
+
+Select a group chat and choose whether to import its available history. You can
+follow its sync status and stop future capture on the same page. Messages
+already in the archive remain searchable by their owner. You can archive a chat
+without adding a Teams bot. Use **Studio → Channels** when setting up the bot
+for conversations with Brian.
 
 ## Web
 
