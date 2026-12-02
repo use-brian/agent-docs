@@ -275,10 +275,15 @@ maintained-rig browser proof and combined acceptance gates are separately requir
 
 The OSS app serves `/oauth/authorize?req=...&application=...` for application
 OAuth. This client surface uses the existing native `authFetch` session and the
-exact app-bound consent GET/POST protocol. It renders the server-selected
-workspace, app and current resource/action/field review. Allow submits that exact
-opaque signed review with the requested scope; Deny uses the same request. It
-never constructs permissions, accepts a claimed user or stores app/service keys.
+exact app-bound consent GET/POST protocol. The review names the requesting app
+and identifies the signed-in Brian account by its profile avatar, name and email.
+Accounts without email show their account ID. The workspace has its own name
+and icon. The authenticated consent response provides both identities, the
+requested scope and the current resource, action and field review. External
+services use the same layout with their workspace permission summary. Allow
+submits the exact opaque signed review with the requested scope. Deny uses the
+same request. The page never constructs permissions, accepts a claimed user or
+stores app or service keys.
 Responses must match the UUID application and one workspace; missing or held
 metadata refuses. Request changes, hidden-page invalidation and errors clear the
 review; superseded responses cannot restore it. No write retries are automatic.

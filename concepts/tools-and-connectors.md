@@ -46,6 +46,20 @@ Run an assistant request at a chosen time and destination.
 
 **What to check:** A scheduled job runs an assistant turn and may consume credits. A task due date only tracks a commitment; it does not create a timer.
 
+On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can request. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
+
+Brian can answer a self-contained chat message immediately. For a follow-up or
+an action, Brian can use `readChatHistory` to load permitted conversation context
+and discover tools during the same turn. The progress label is **Checking chat
+history**. On Telegram, the first page includes the retained quote when
+available. A link supplied in the current message or found in an accessible
+quote can be opened directly with an available public lookup tool. For
+unresolved references to earlier dialogue, follow the text cursor. Full context
+provides attachments, other referenced material beyond text, complete history
+or additional tools. The actor and destination determine which history and
+tools are available. Connector actions keep their configured approval
+requirements. [Telegram history](channels.md#telegram-byo-bot)
+
 ## Everyday workflow
 
 1. **Connect a service.** Open Studio → Connectors. For a new service, use Add connector → Browse directory, then complete its connection setup.
@@ -69,11 +83,13 @@ Connect a service from Studio -> Connectors. Each connector exposes a set of too
 | Shopify | Full store operator surface: 22 reads, 17 writes behind approval, and 4 destructive verbs behind approval cards. This includes typed, privacy-preserving customer-segment preview and creation for campaigns. Optional ambient ingest: store events flow into the brain with a daily digest and can trigger workflows (OAuth-connected stores only). Connect per store via OAuth or a pasted Admin API access token (`shpat_...`); each store is its own connector instance. Order history is limited to roughly the last 60 days until Shopify grants the app extended access; customer PII fields may be null until the protected-data review clears. |
 | WordPress | Managed-content surface: `wordpressGetManagedPage` reads named text/image slots; `wordpressUpdatePageText` and `wordpressReplacePageImage` are approval-gated writes. Requires the OSS Use Brian Bridge plugin plus a WordPress Application Password. Site/theme code explicitly registers every writable slot; the connector cannot edit arbitrary posts, HTML, metadata, options, themes, plugins, or selectors. Image replacement uploads a new Media Library attachment, checks the current page revision and attachment ID, and retains the previous attachment for rollback. Each site is its own connector instance. |
 | Google Search Console | Read-only over a bring-your-own Google service-account key that the workspace pastes (no Google OAuth): `searchConsoleListSites` (properties + permission level), `searchConsoleQuery` (clicks / impressions / CTR / position by `query`, `page`, `country`, `device`, `date`, `searchAppearance` over a date range, optional AND filters, `searchType`, paging via `startRow` / `nextStartRow`), `searchConsoleInspectUrl` (index verdict, coverage / crawl state, canonicals), `searchConsoleListSitemaps`. Every tool takes an optional `siteUrl`; omit it to use the property chosen at connect time, or pass one of the `siteUrl` values `searchConsoleListSites` returns verbatim (`sc-domain:example.com` and `https://example.com/` are different properties). The service-account email must be added as a Restricted user of each property in Search Console. No writes; unmetered. One instance per service account. |
-| Company Email (IMAP) | The user's own corporate mailbox over IMAP/SMTP - any provider, with Alibaba enterprise mail auto-detected from the address. Connect with the work email plus an app password (client security password); the credential is verified live before it is stored. Tools: `imapSearchMessages` (INBOX + Sent, threaded results), `imapGetMessage`, `imapSendMessage` (approval-gated, sends as the user), `imapSaveAttachment` (save one email attachment into the workspace as a file, then deliver it with `sendFile`; on request only, 45 MB max, which is exactly the messaging-channel document limit), `syncMailboxNow` (pull new mail into the searchable archive on demand), and `searchEmailArchive` (semantic recall over the opt-in full-mailbox archive). Multiple mailboxes can be connected; every tool takes an optional `account` (the mailbox email) and defaults to the primary (first-connected) one. Each archive is private to its owner. Distinct from Gmail (the user's Google account) and Assistant Email (the assistant's own address) - no lane substitutes for another. |
+| Company Email (IMAP) | The user's own corporate mailbox over IMAP/SMTP - any provider, with Alibaba enterprise mail auto-detected from the address. Connect with the work email plus an app password (client security password); the credential is verified live before it is stored. Tools: `imapSearchMessages` (INBOX + Sent, threaded results), `imapGetMessage`, `imapSendMessage` (approval-gated, sends as the user), `imapSaveAttachment` (save one email attachment into the workspace as a file, then deliver it with `sendFile`; on request only, 45 MB max, which is exactly the messaging-channel document limit), `syncMailboxNow` (pull new mail into the searchable archive on demand), and `searchEmailArchive` (semantic recall over the opt-in full-mailbox archive). Multiple mailboxes can be connected; every tool takes an optional `account` (the mailbox email) and defaults to the primary (first-connected) one. Each archive is private to its owner. Distinct from Gmail (the user's Google account) and Assistant Email (the assistant's own address) - no lane substitutes for another. Once the send tool succeeds, confirm the email was sent. Approval alone does not confirm a send. |
 | Workspace Files | Built-in primitive; no external account. |
 | Office | Built-in primitive; create, read, and revise Brian-native Documents, Presentations, and Spreadsheets in the workspace. |
 | Computer Use | Built-in primitive; a controlled browser (the user's own Chrome via the Use Brian extension for account-sensitive sites, or a cloud browser for public ones). Sends require approval. |
 | Google Cloud Storage | Bring-your-own storage via a service-account key; exposes no assistant tools. |
+
+For recent Company Email, call `imapSearchMessages` with `since` (and optional exclusive `before`). An authorized attended chat can search its primary mailbox before retrieving chat history. A result identified as synced includes the observation time. To check the mailbox at the provider now, set `live: true`. Search uses live IMAP automatically if the requested dates or folders lack verified coverage.
 
 ### Google Calendar result pages
 
@@ -130,6 +146,8 @@ Three modes per tool:
 
 Read tools default to Allow; write and destructive tools default to Ask. You can change the defaults per assistant.
 
+For a self-contained lookup in a member chat, Brian can use its available web search, page reader and calculator on the first step. It can request earlier messages if your question refers to them. The assistant’s tool settings still apply.
+
 The same candidate-tool, assistant capability, connector grant, scope, and
 Allow/Ask/Block binding is applied before model execution in web chat,
 messaging channels, public API turns, and assistant-to-assistant calls.
@@ -182,6 +200,8 @@ Scheduled tasks are timed jobs. They fire on a cron and run an assistant turn. W
 - If a file, office, or browser tool you expect is missing, the primitive may be switched off for that assistant. That is a configuration state, not a product limitation: the owner re-enables it on the assistant's Tools tab.
 - "Every weekday at 9am..." style requests create a scheduled task (a cron job on the assistant), which is distinct from a workspace Task.
 - `getIngestApplication` reads the durable extraction/application status for a visible Episode, including safe item outcomes and the frozen plan hash. `retryIngestApplication` requires attended confirmation and the exact returned run ID and plan hash. It resumes only unfinished writes and performs no new extraction or paid model work. These recovery tools are intentionally absent from unbound external-client surfaces; use Studio -> Events from an authenticated workspace instead.
+- Extracted contacts and companies follow the source’s sharing restrictions. Studio Events explains when Brian held a change to an existing CRM record because it could not keep a verified link to the source.
+- In Studio Events, use **Older runs** to reach an earlier extraction attempt. **Retry unfinished** can recheck a past entity alias conflict while preserving records already saved. When Brian cannot establish which entity a name refers to, it holds the affected record and dependent relationships. Studio also explains when an update was held to preserve the source’s sharing restrictions. Check the held count even when processing has finished.
 
 ## Related
 
@@ -560,3 +580,5 @@ Country and language are provider preferences, not universal content guarantees.
 Domain restrictions differ from `trackDomains`, which only measures ranking.
 All queries in an exact-provider panel receive the same filters. These additions
 are pending deployment; inspect the current runtime tool schema before using them.
+
+Ordinary chat shares a four-query allowance across its workers. Identical calls in the same run can reuse an earlier result. An exact-provider panel must fit the remaining query allowance and runs intact. An oversized panel leaves every remaining slot available for a smaller request. After the allowance is spent, use the gathered results to answer or ask for the missing source link. Research and unattended measurement workflows use their configured budgets. This change is pending deployment.

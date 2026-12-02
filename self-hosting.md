@@ -258,6 +258,19 @@ their saved contact name, plus a `media_sha256` for any attachment.
 `saveChatMedia` pulls those stored bytes into the workspace file layer, where
 `sendFile` can deliver them on a document-capable channel.
 
+Deploy an optional Teams archive source to capture selected one-to-one and
+group chats. Open the message store’s `/archive/` console to connect the
+account and choose chats and history there. The store captures searchable
+message text and attachment metadata.
+[Teams chat setup](concepts/channels.md#archive-microsoft-teams-group-chats)
+
+On updated servers, the archive's `listChatChannels` and `searchChatHistory`
+reads are available for self-contained requests in a linked Telegram direct
+chat. Brian uses the sender's own archive and rechecks the link and assistant
+routing before each reply attempt. Approved Telegram topics with workspace
+recording can use their own permitted conversation text for recent follow-ups.
+[Telegram channels](concepts/channels.md#telegram-byo-bot)
+
 The hosted service does not run one. Chat history is a self-hosting capability,
 and the deploy scripts deliberately leave it unset.
 
@@ -368,7 +381,11 @@ ChatGPT-plan access uses Codex-managed OAuth and the live model catalog for the
 authenticated account. It does not treat a ChatGPT token as an OpenAI API key.
 Brian remains the agent harness and owns memory, context, tool policy,
 confirmations, execution, and persistence. ChatGPT/Codex quota and plan limits
-remain OpenAI's authority.
+remain OpenAI's authority. In Settings → Models → Routing, each of the four
+tiers offers the available managed chat models from your connected providers.
+To use GPT-6.2 Sol throughout chat, select it for Standard, Pro, Max and
+Research. Each tier keeps its own limits. An exact selection requires the
+connected account to offer that model.
 
 Feed image placeholders let you draft first and generate later. Open a
 placeholder's options and choose Gemini 3.1 Flash Image or, in OSS, Codex

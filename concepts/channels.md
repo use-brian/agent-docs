@@ -32,6 +32,19 @@ Provider-authenticated Stop/cancel can still stop an existing turn in its exact 
 
 Brian automatically receives up to 16 recent permitted dialogue messages from the same conversation. You can refer to its last answer directly. For older dialogue, Brian can read more history within that session’s access rules. External archives, such as a workspace WhatsApp connector, have their own access checks.
 
+### Archive Microsoft Teams group chats
+
+Open the self-hosted message store’s **Archive sources** page at `/archive/`.
+Choose the Microsoft Teams source your operator configured, then connect the work
+account that can read your client’s chats. For guest access the operator sets
+the source’s directory to the client’s Entra tenant before you sign in.
+
+Select a group chat and choose whether to import its available history. You can
+follow its sync status and stop future capture on the same page. Messages
+already in the archive remain searchable by their owner. You can archive a chat
+without adding a Teams bot. Use **Studio → Channels** when setting up the bot
+for conversations with Brian.
+
 ## Web
 
 Chat in the app at `app.usebrian.ai`. Always on, no setup. Streaming responses, file uploads, voice input.
@@ -68,6 +81,27 @@ workspace members can read it; ordinary follow-ups use the earlier exchange,
 including after restart or same-bot reconnection. Brain capture starts off, and
 current attachment interpretation does not automatically file it. Explicit stops
 and held histories remain protected. Separate topics do not share context.
+
+On updated servers, `readChatHistory` starts with the recent retained messages
+before the incoming Telegram message and checks for the exact retained quote.
+An unavailable quote is identified in the result. When an earlier reference
+such as “my prior request” remains unclear, Brian follows `nextCursor` as
+`cursor` through the authorized transcript in the same turn, even after an
+empty page. If the text scan ends without resolving the reference, Brian says
+what it could verify or asks for a detail that identifies the exchange. After
+reading the quoted message, Brian can open a public link in that text when web
+reading is available in the chat. When a request needs an attachment, other
+referenced material beyond text, the conversation as a whole, or a missing
+tool, Brian requests full context for that specific dependency. In groups that save only text and attachment placeholders, Brian can use an earlier caption or description. To have Brian inspect the original photo or file, attach it directly to a message with your question.
+The original audience and access remain current through model dispatch and
+Telegram send attempts. In a verified workspace group, following a cursor
+also checks the original sender link, bot connection and live turn.
+
+When the self-hosted archive is enabled, a linked sender can list or search
+personal archived conversations in a direct chat with the bot without loading
+that direct chat's history first. The sender's link, assistant routing and
+permission must remain current through the reply, including delivery retries.
+[Chat message archive](../self-hosting.md#chat-message-archive)
 
 Server upgrades must preserve an existing topic's messages, sender identity,
 recording choices, audience approval and authorized connected-tool access,

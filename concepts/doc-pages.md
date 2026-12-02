@@ -39,6 +39,10 @@ Detail and list reads include effectiveRole and canEdit. Create/mutation replies
 omit these advisory fields; refresh the canonical read before relying on
 changed controls. Auto-title skips known noneditable Pages before generation.
 
+### Move blocks under a heading
+
+In a Page chat, ask Brian to move the existing blocks into a subpage and name the heading where its link should appear. The Page editor uses `createSubPage` with a parent version, block IDs, and link position. Brian copies the selected content with its formatting, verifies the child and then replaces the originals with a link. If the source or destination changed, Brian keeps the original blocks and can retry the same selection.
+
 ## Brief Pages
 
 A Brief Page is the governed working direction of a shared Project or a
@@ -70,7 +74,7 @@ Change a section without losing the structure around it.
 
 1. Open an existing page and locate the section you want to improve.
 2. Use the chat dock to name the section and requested change, or edit and reorder its blocks directly.
-3. Check the result on the page. Use subpages when a topic needs its own space, then save the page you want to keep.
+3. To move existing content, name the blocks and the heading where the subpage link belongs. Open the linked subpage and check the moved text.
 
 **What to check:** The relevant section changes and the surrounding page still makes sense. Page authoring works with the selected workspace assistant; it does not require a special Page assistant.
 
