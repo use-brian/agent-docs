@@ -70,7 +70,8 @@ The body is strict: an unknown top-level field, or an unknown field inside `clai
 This request does not accept Team or Project selectors. The first call for a
 new `sessionId` inherits the assistant's server-configured default context; the
 binding locks when the first message is stored. Reusing that `sessionId`
-continues the same context. To switch context, start a new session through an
+continues the same context. On a follow-up, Brian receives recent permitted messages
+from that session automatically. To switch context, start a new session through an
 authorized Use Brian surface; sending an unknown `contextGroupId`,
 `contextProjectId`, or raw compartment field here returns `400 invalid_input`.
 
