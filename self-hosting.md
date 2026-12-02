@@ -163,8 +163,11 @@ Review and preserve source changes before updating a modified checkout.
 - If the UI opens without a reply, check provider connection, credentials, quota,
   and terminal errors.
 - `DATABASE_URL` selects external PostgreSQL and skips embedded setup. Provision
-  that database and apply OSS migrations before boot; setting the URL is not
-  sufficient.
+  that database and run `pnpm --filter @use-brian/api migrate` before boot.
+  On a clean PostgreSQL 18 database with Brian’s ordinary owner, runtime role
+  and extensions, the command loads the schema and seed data through migration
+  8368 in one transaction. The log shows `[migration] baseline through=...`.
+  Existing installations resume from their recorded migration filenames.
 
 A public server additionally needs persistent storage, process supervision,
 HTTPS, authentication, backups and correctly configured app/API/document-sync
