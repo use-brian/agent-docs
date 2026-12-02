@@ -30,7 +30,7 @@ Provider-authenticated Stop/cancel can still stop an existing turn in its exact 
 | WeChat desktop (self-host) | Personal-account bridge | @-mention in groups | Yes | Custom-channel token + QR scan |
 | Assistant email | Provisioned inbox | Email threads | N/A | Managed AgentMail or BYO key |
 
-Brian receives recent permitted messages from the same conversation with each chat turn. You can refer to its last answer directly. For older dialogue, Brian can read more history within that session’s access rules. External archives, such as a workspace WhatsApp connector, have their own access checks.
+Brian automatically receives up to 16 recent permitted dialogue messages from the same conversation. You can refer to its last answer directly. For older dialogue, Brian can read more history within that session’s access rules. External archives, such as a workspace WhatsApp connector, have their own access checks.
 
 ## Web
 
