@@ -41,7 +41,7 @@ the source’s directory to the client’s Entra tenant before you sign in.
 
 Select a group chat and choose whether to import its available history. You can
 follow its sync status and stop future capture on the same page. Messages
-already in the archive remain searchable by their owner. You can archive a chat
+already in the archive remain searchable by their owner. Pasted screenshots use the chat permission. Images uploaded as files need delegated `Files.Read`; use **Reconnect** to add it to an existing sign-in. Image bytes are saved on the archive disk. You can archive a chat
 without adding a Teams bot. Use **Studio → Channels** when setting up the bot
 for conversations with Brian.
 

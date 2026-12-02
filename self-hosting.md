@@ -261,7 +261,7 @@ their saved contact name, plus a `media_sha256` for any attachment.
 Deploy an optional Teams archive source to capture selected one-to-one and
 group chats. Open the message store’s `/archive/` console to connect the
 account and choose chats and history there. The store captures searchable
-message text and attachment metadata.
+message text, inline images and accessible image file attachments. Image bytes use the archive media disk.
 [Teams chat setup](concepts/channels.md#archive-microsoft-teams-group-chats)
 
 On updated servers, the archive's `listChatChannels` and `searchChatHistory`
