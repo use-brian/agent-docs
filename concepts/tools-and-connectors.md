@@ -19,7 +19,7 @@ Give Brian access to an account you use for work.
 
 1. Open Studio → Connectors. Use Add connector → Browse directory to find a new service, or select one already listed.
 2. Complete its sign-in or credential setup and check the account and permissions being granted.
-3. Return to Brian and try a small read-only request from that service. If it is unavailable, check the connection and the assistant's tool permissions.
+3. Ask Brian to read something from the service. On updated web chat servers, you can ask in a new chat or a follow-up. Brian loads the tools allowed for this turn and uses the matching connector. If the read is unavailable, check the connection and the assistant's tool permissions.
 
 **What to check:** Brian can read the intended account through the connected service. Available actions depend on the connector and the assistant's grants.
 
@@ -45,6 +45,8 @@ Run an assistant request at a chosen time and destination.
 3. Inspect a run result, then pause or remove the schedule when it is no longer needed.
 
 **What to check:** A scheduled job runs an assistant turn and may consume credits. A task due date only tracks a commitment; it does not create a timer.
+
+In interactive web chat on servers offering `loadAvailableTools`, call it when the user asks for connected data and the connector tools are missing. Use `mcp_search` to find the operation, then call `mcp_call` with the exact `server` and `tool` from the result and the operation’s `args`. A name mentioned in an earlier reply can help identify the operation. Discovery and execution use the current turn’s permissions and approval rules.
 
 On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can request. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
 
