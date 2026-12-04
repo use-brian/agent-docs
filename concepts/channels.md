@@ -82,6 +82,8 @@ including after restart or same-bot reconnection. Brain capture starts off, and
 current attachment interpretation does not automatically file it. Explicit stops
 and held histories remain protected. Separate topics do not share context.
 
+In Studio → Channels → Conversation access, an owner or admin can set a Telegram group or topic to accept Confidential replies and classify newly authored plain text as Internal. An Internal assistant can then answer eligible new messages using the history it can read. Prior Confidential messages, embedded quotations, forwards and attachments keep their original protection. Existing approvals follow the reply limit until an admin changes the input setting. Personal calendar and email access still require separate authorization.
+
 On updated servers, `readChatHistory` starts with the recent retained messages
 before the incoming Telegram message and checks for the exact retained quote.
 An unavailable quote is identified in the result. When an earlier reference
