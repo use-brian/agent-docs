@@ -389,6 +389,9 @@ tiers offers the available managed chat models from your connected providers.
 To use GPT-6.2 Sol throughout chat, select it for Standard, Pro, Max and
 Research. Each tier keeps its own limits. An exact selection requires the
 connected account to offer that model.
+With Codex Auto, each tier uses the newest eligible model generation your account
+offers. Background recovery uses the newest available Standard Codex model when
+Codex is the preferred provider and no custom endpoint handles recovery.
 
 Feed image placeholders let you draft first and generate later. Open a
 placeholder's options and choose Gemini 3.1 Flash Image or, in OSS, Codex
