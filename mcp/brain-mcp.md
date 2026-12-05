@@ -484,6 +484,12 @@ Always discover the admitted tools. `tools/list` is paginated at 100 entries;
 continue with `nextCursor` until absent. Catalog changes invalidate the cursor:
 restart discovery without a cursor. Do not infer authority from cached schemas.
 
+A successful `initialize` confirms that the connection has negotiated the
+protocol. Fetch the permitted operations with `tools/list`. If the server
+cannot load that catalog, it returns a JSON-RPC internal error. Treat that
+response as unavailable discovery and preserve the last verified operation
+outcome.
+
 For an idempotent direct operation, supply a UUID in MCP request params
 `_meta["usebrian.ai/operation-id"]`. Identical retries return the saved receipt;
 reusing that UUID with different arguments conflicts. Inspect the returned
