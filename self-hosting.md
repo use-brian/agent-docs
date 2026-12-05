@@ -29,6 +29,17 @@ internals stay private. An application-code update does not rewrite existing
 ingress configuration. Browser sign-in succeeds before the desktop's separate
 exchange, so verify the account opens in the app as well.
 
+## Verified email for external applications
+
+Set `BRIAN_VERIFIED_EMAIL_REDIRECT_URIS` on the Brian API to a comma-separated
+list of exact HTTPS callbacks. The application uses its callback origin as
+the client ID and requests the `email` scope. Endpoints are under
+`/api/external-services/verified-email/oauth/`. Brian's web app shows the
+requesting origin and email for approval. The authorization code requires
+S256 PKCE and expires in two minutes. Its bearer token returns the verified
+email once within sixty seconds, while the session and callback remain current.
+This consent carries no workspace permissions.
+
 ## License
 
 AGPLv3, OSI- and FSF-approved open source with a network-copyleft clause: run a modified Use Brian core as a hosted service and you publish your changes. A commercial license is available for orgs that cannot accept AGPL. Every contributor signs a CLA.
