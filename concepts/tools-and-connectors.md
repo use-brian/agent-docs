@@ -72,6 +72,13 @@ requirements. [Telegram history](channels.md#telegram-byo-bot)
 
 Connect a service from Studio -> Connectors. Each connector exposes a set of tools (for example Google Calendar exposes `googleCalendarCreateEvent`, `googleCalendarListEvents`, etc.). After connecting, you decide which tools each assistant can use from the assistant's Tools tab. Workspace Files, Office, and Computer Use are first-party built-in primitives (no external account); most of the rest authenticate via OAuth or a personal access token.
 
+Search the operations indexed for a specific connected account with `connector:<instance-id>` followed by optional
+operation keywords. If a complete catalog says that instance is unavailable in this
+chat, check the chat department and assistant's connector setup. Repeating the same
+search or switching to an unrelated account cannot verify source data. If the catalog
+reports a discovery failure, report that access could not be verified. Search by
+capability for shared tools that select an account by argument, such as Assistant Email.
+
 ### Official built-in connectors
 
 | Connector | Notes |
