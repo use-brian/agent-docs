@@ -15,6 +15,8 @@ Slack, Discord, Microsoft Teams, Feishu/Lark and custom bridges require a resolv
 
 Provider-authenticated Stop/cancel can still stop an existing turn in its exact conversation scope during an identity outage. Slack edits can cancel only the matching original message. These recovery actions do not approve tools or start a new turn. Room admin approval uses the same current resolved actor as the turn, rather than a rejected or stale account link.
 
+Brian authorizes an attended reply to its original conversation when the turn starts. Text and progress stay on that account and thread. Reading additional sources, sending elsewhere, and starting a new turn each require the relevant access.
+
 ## Channels at a glance
 
 | Channel | Setup | Groups | Voice | Auth |
