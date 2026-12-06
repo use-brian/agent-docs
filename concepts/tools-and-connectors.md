@@ -21,7 +21,7 @@ Give Brian access to an account you use for work.
 2. Complete its sign-in or credential setup and check the account and permissions being granted.
 3. Ask Brian to read something from the service. On updated web chat servers, you can ask in a new chat or a follow-up. Brian loads the tools allowed for this turn and uses the matching connector. If the read is unavailable, check the connection and the assistant's tool permissions.
 
-**What to check:** Brian can read the intended account through the connected service. Available actions depend on the connector and the assistant's grants.
+**What to check:** Brian can read the intended account through the connected service. Available actions depend on the connected account and its Allow, Ask or Block setting for each tool.
 
 ### Control tool permissions
 
@@ -48,7 +48,7 @@ Run an assistant request at a chosen time and destination.
 
 In interactive web chat on servers offering `loadAvailableTools`, call it when the user asks for connected data and the connector tools are missing. Use `mcp_search` to find the operation, then call `mcp_call` with the exact `server` and `tool` from the result and the operation’s `args`. A name mentioned in an earlier reply can help identify the operation. Discovery and execution use the current turn’s permissions and approval rules.
 
-On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can request. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
+On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can load under current permissions. Loading a connector tool can use the information already in the conversation. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
 
 Brian can answer a self-contained chat message immediately. For a follow-up or
 an action, Brian can use `readChatHistory` to load permitted conversation context
@@ -77,7 +77,7 @@ Connect a service from Studio -> Connectors. Each connector exposes a set of too
 | Connector | Notes |
 |---|---|
 | Google Calendar | Calendar only. Use `googleCalendarListEventColors` before marking an event, then pass an exact returned `eventLabelId` (preferred named label) or legacy `colorId` to create/update. The connector can apply or clear existing labels and colours, but it does not create or edit calendar label definitions. |
-| Gmail | **Send only** - one tool, `gmailSendMessage` (approval-gated, sends as the connected Google account or a verified "Send mail as" alias, and can attach workspace files as real MIME parts). It **cannot read, list, or search mail**: the OAuth grant requests `gmail.send` and nothing else, so no per-assistant tool grant unlocks reading. To read a mailbox use Company Email (IMAP) or Assistant Email below. |
+| Gmail | **Send only** - one tool, `gmailSendMessage` (approval-gated, sends as the connected Google account or a verified "Send mail as" alias, and can attach workspace files as real MIME parts). It **cannot read, list, or search mail**: the OAuth grant requests `gmail.send` and nothing else, so the connector only supports sending. To read a mailbox use Company Email (IMAP) or Assistant Email below. |
 | Notion | |
 | Google Drive, Docs, Sheets & Slides | Connect with Brian for Google-enforced per-file access, or bring an Internal Google Workspace OAuth app for `drive.readonly`. When registering your own OAuth app from desktop, copy the HTTPS redirect URI shown in Studio for the selected Brian deployment. Complete Google consent in the system browser and return to the same desktop workspace. BYO connections choose Entire Drive or up to 50 recursive root folders per Brian workspace. Folder scoping is enforced by Brian, not by Google OAuth. Brian builds a metadata-only search catalog in the background and deep-enriches a file version only after a useful content read. |
 | GitHub | |
