@@ -50,6 +50,8 @@ When a user asks Brian to use a connected service and its operation is missing f
 
 On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can load under current permissions. Loading a connector tool can use the information already in the conversation. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
 
+For “check all chats”, call `reviewChatHistory` when the chat offers it. Supply the message send-date range, the source and the question to answer. Put the dates of the events you are looking for in the question. Report the tool’s reviewed count, any unreadable attachments and any interruption. Ranked hits from `searchChatHistory` can answer a targeted lookup. They cannot establish that every archived message was checked.
+
 Brian can answer a self-contained chat message immediately. For a follow-up or
 an action, Brian can use `readChatHistory` to load permitted conversation context
 and discover tools during the same turn. The progress label is **Checking chat
