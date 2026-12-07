@@ -84,7 +84,7 @@ including after restart or same-bot reconnection. Brain capture starts off, and
 current attachment interpretation does not automatically file it. Explicit stops
 and held histories remain protected. Separate topics do not share context.
 
-In Studio → Channels → Conversation access, an owner or admin can set a Telegram group or topic to accept Confidential replies and classify newly authored plain text as Internal. An Internal assistant can then answer eligible new messages using the history it can read. Prior Confidential messages, embedded quotations, forwards and attachments keep their original protection. Existing approvals follow the reply limit until an admin changes the input setting. Personal calendar and email access still require separate authorization.
+In Studio → Channels → Conversation access, an owner or admin can set a Telegram group or topic to accept Confidential replies and classify newly authored plain text as Internal. An Internal assistant can then answer eligible new messages using the history it can read. Prior Confidential messages, embedded quotations, forwards and attachments keep their original protection. On an upgraded server, an existing approval can recover Internal for new plain text in a verified, previously working Internal conversation. The reply limit and access to earlier messages keep their existing protections. Studio handles recorder maintenance without asking a viewer to claim ownership or restore earlier chats. Personal calendar and email access still require separate authorization.
 
 On updated servers, `readChatHistory` starts with the recent retained messages
 before the incoming Telegram message and checks for the exact retained quote.
@@ -397,10 +397,11 @@ recording ownership is unavailable. Confirming recording ownership by itself
 does not restore old group context: Personal recording remains a private
 transcript destination, and its group replies use the current message only.
 
-The recorded owner can use **Studio → Channels → Group recording → Review group
-context** to preview an eligible legacy shared conversation. Review the exact
-bot, conversation/topic, original audience and eligible/excluded message counts
-before restoring. Recovery creates a new Work recording epoch and releases only
+The recording controls in Studio manage future capture. Brian automatically
+reconciles a previously approved recovery when its receipt still identifies the
+original recorder and the live Work destination. The authenticated recovery
+API supports explicit review of the bot, topic, audience and eligible messages.
+An approved source release creates a Work recording epoch and copies only
 provider-id-bearing, tool-free text into that epoch. The original held session
 is retained. Private sessions, tool rounds, attachment contents and messages
 without delivery evidence are not published into the group.
