@@ -35,6 +35,17 @@ permitted domain explicitly. For email codes, enable `OUTPOST_AUTH_EMAIL_ENABLED
 on the API and authentication portal and configure an authenticated SMTP
 relay on the API that can deliver from `EMAIL_FROM_ADDRESS`.
 
+## Verified email for external applications
+
+Set `BRIAN_VERIFIED_EMAIL_REDIRECT_URIS` on the Brian API to a comma-separated
+list of exact HTTPS callbacks. The application uses its callback origin as
+the client ID and requests the `email` scope. Endpoints are under
+`/api/external-services/verified-email/oauth/`. Brian's web app shows the
+requesting origin and email for approval. The authorization code requires
+S256 PKCE and expires in two minutes. Its bearer token returns the verified
+email once within sixty seconds, while the session and callback remain current.
+This consent carries no workspace permissions.
+
 ## License
 
 AGPLv3, OSI- and FSF-approved open source with a network-copyleft clause: run a modified Use Brian core as a hosted service and you publish your changes. A commercial license is available for orgs that cannot accept AGPL. Every contributor signs a CLA.
@@ -169,8 +180,11 @@ Review and preserve source changes before updating a modified checkout.
 - If the UI opens without a reply, check provider connection, credentials, quota,
   and terminal errors.
 - `DATABASE_URL` selects external PostgreSQL and skips embedded setup. Provision
-  that database and apply OSS migrations before boot; setting the URL is not
-  sufficient.
+  that database and run `pnpm --filter @use-brian/api migrate` before boot.
+  On a clean PostgreSQL 18 database with Brian’s ordinary owner, runtime role
+  and extensions, the command loads the schema and seed data through migration
+  8368 in one transaction. The log shows `[migration] baseline through=...`.
+  Existing installations resume from their recorded migration filenames.
 
 A public server additionally needs persistent storage, process supervision,
 HTTPS, authentication, backups and correctly configured app/API/document-sync
@@ -267,7 +281,7 @@ their saved contact name, plus a `media_sha256` for any attachment.
 Deploy an optional Teams archive source to capture selected one-to-one and
 group chats. Open the message store’s `/archive/` console to connect the
 account and choose chats and history there. The store captures searchable
-message text and attachment metadata.
+message text, inline images and accessible image file attachments. Image bytes use the archive media disk.
 [Teams chat setup](concepts/channels.md#archive-microsoft-teams-group-chats)
 
 On updated servers, the archive's `listChatChannels` and `searchChatHistory`
@@ -392,6 +406,9 @@ tiers offers the available managed chat models from your connected providers.
 To use GPT-6.2 Sol throughout chat, select it for Standard, Pro, Max and
 Research. Each tier keeps its own limits. An exact selection requires the
 connected account to offer that model.
+With Codex Auto, each tier uses the newest eligible model generation your account
+offers. Background recovery uses the newest available Standard Codex model when
+Codex is the preferred provider and no custom endpoint handles recovery.
 
 Feed image placeholders let you draft first and generate later. Open a
 placeholder's options and choose Gemini 3.1 Flash Image or, in OSS, Codex

@@ -277,6 +277,9 @@ The OSS app serves `/oauth/authorize?req=...&application=...` for application
 OAuth. This client surface uses the existing native `authFetch` session and the
 exact app-bound consent GET/POST protocol. The review names the requesting app
 and identifies the signed-in Brian account by its profile avatar, name and email.
+On deployments with account sign-in, choose **Use another account** to continue
+the same request with a different Brian identity. Check the account and workspace
+when the review reopens, then choose Allow or Deny.
 Accounts without email show their account ID. The workspace has its own name
 and icon. The authenticated consent response provides both identities, the
 requested scope and the current resource, action and field review. External

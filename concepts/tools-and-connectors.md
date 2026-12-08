@@ -19,9 +19,9 @@ Give Brian access to an account you use for work.
 
 1. Open Studio → Connectors. Use Add connector → Browse directory to find a new service, or select one already listed.
 2. Complete its sign-in or credential setup and check the account and permissions being granted.
-3. Return to Brian and try a small read-only request from that service. If it is unavailable, check the connection and the assistant's tool permissions.
+3. Ask Brian to read something from the service. On updated web chat servers, you can ask in a new chat or a follow-up. Brian loads the tools allowed for this turn and uses the matching connector. If the read is unavailable, check the connection and the assistant's tool permissions.
 
-**What to check:** Brian can read the intended account through the connected service. Available actions depend on the connector and the assistant's grants.
+**What to check:** Brian can read the intended account through the connected service. Available actions depend on the connected account and its Allow, Ask or Block setting for each tool.
 
 ### Control tool permissions
 
@@ -46,7 +46,11 @@ Run an assistant request at a chosen time and destination.
 
 **What to check:** A scheduled job runs an assistant turn and may consume credits. A task due date only tracks a commitment; it does not create a timer.
 
-On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can request. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
+When a user asks Brian to use a connected service and its operation is missing from the current tools, call `loadAvailableTools` with a `query` describing the service and operation, on servers that offer this parameter. This works in interactive web chat and eligible messaging chats. Choose the returned account and call `mcp_call` with its exact `server`, `tool` and required arguments. A fully specified Calendar event takes those two tool calls. Use recent dialogue to resolve the booking details and ask for any missing date, time or account. The chosen connection's Allow, Ask or Block policy applies at execution.
+
+On servers offering `discoverAvailableTools`, use it for a question about access to an operation missing from the initial tool list. It checks metadata for the current sender, assistant and audience. A match identifies a tool the turn can load under current permissions. Loading a connector tool can use the information already in the conversation. Read the source to answer questions about its contents. If the availability check fails, report that access could not be verified. In a shared topic, use the available workspace archive search or listing in the topic. The tool description names its connected sources. Check discovery when the source is missing. A linked private chat can access the speaker’s personal archive. Live sync has its own status.
+
+For “check all chats”, call `reviewChatHistory` when the chat offers it. Supply the message send-date range, the source and the question to answer. Put the dates of the events you are looking for in the question. Report the tool’s reviewed count, any unreadable attachments and any interruption. Ranked hits from `searchChatHistory` can answer a targeted lookup. They cannot establish that every archived message was checked.
 
 Brian can answer a self-contained chat message immediately. For a follow-up or
 an action, Brian can use `readChatHistory` to load permitted conversation context
@@ -60,6 +64,8 @@ or additional tools. The actor and destination determine which history and
 tools are available. Connector actions keep their configured approval
 requirements. [Telegram history](channels.md#telegram-byo-bot)
 
+On Telegram, an optional history read can return `history_capture_interrupted`. Use facts already verified in the current conversation or earlier successful reads to answer what you can. Ask for the specific missing detail when it matters. This closing response has no available tools.
+
 ## Everyday workflow
 
 1. **Connect a service.** Open Studio → Connectors. For a new service, use Add connector → Browse directory, then complete its connection setup.
@@ -70,14 +76,21 @@ requirements. [Telegram history](channels.md#telegram-byo-bot)
 
 Connect a service from Studio -> Connectors. Each connector exposes a set of tools (for example Google Calendar exposes `googleCalendarCreateEvent`, `googleCalendarListEvents`, etc.). After connecting, you decide which tools each assistant can use from the assistant's Tools tab. Workspace Files, Office, and Computer Use are first-party built-in primitives (no external account); most of the rest authenticate via OAuth or a personal access token.
 
+Search the operations indexed for a specific connected account with `connector:<instance-id>` followed by optional
+operation keywords. If a complete catalog says that instance is unavailable in this
+chat, check the chat department and assistant's connector setup. Repeating the same
+search or switching to an unrelated account cannot verify source data. If the catalog
+reports a discovery failure, report that access could not be verified. Search by
+capability for shared tools that select an account by argument, such as Assistant Email.
+
 ### Official built-in connectors
 
 | Connector | Notes |
 |---|---|
 | Google Calendar | Calendar only. Use `googleCalendarListEventColors` before marking an event, then pass an exact returned `eventLabelId` (preferred named label) or legacy `colorId` to create/update. The connector can apply or clear existing labels and colours, but it does not create or edit calendar label definitions. |
-| Gmail | **Send only** - one tool, `gmailSendMessage` (approval-gated, sends as the connected Google account or a verified "Send mail as" alias, and can attach workspace files as real MIME parts). It **cannot read, list, or search mail**: the OAuth grant requests `gmail.send` and nothing else, so no per-assistant tool grant unlocks reading. To read a mailbox use Company Email (IMAP) or Assistant Email below. |
+| Gmail | **Send only** - one tool, `gmailSendMessage` (approval-gated, sends as the connected Google account or a verified "Send mail as" alias, and can attach workspace files as real MIME parts). It **cannot read, list, or search mail**: the OAuth grant requests `gmail.send` and nothing else, so the connector only supports sending. To read a mailbox use Company Email (IMAP) or Assistant Email below. |
 | Notion | |
-| Google Drive, Docs, Sheets & Slides | Connect with Brian for Google-enforced per-file access, or bring an Internal Google Workspace OAuth app for `drive.readonly`. BYO connections choose Entire Drive or up to 50 recursive root folders per Brian workspace. Folder scoping is enforced by Brian, not by Google OAuth. Brian builds a metadata-only search catalog in the background and deep-enriches a file version only after a useful content read. |
+| Google Drive, Docs, Sheets & Slides | Connect with Brian for Google-enforced per-file access, or bring an Internal Google Workspace OAuth app for `drive.readonly`. When registering your own OAuth app from desktop, copy the HTTPS redirect URI shown in Studio for the selected Brian deployment. Complete Google consent in the system browser and return to the same desktop workspace. BYO connections choose Entire Drive or up to 50 recursive root folders per Brian workspace. Folder scoping is enforced by Brian, not by Google OAuth. Brian builds a metadata-only search catalog in the background and deep-enriches a file version only after a useful content read. |
 | GitHub | |
 | Fathom | |
 | Shopify | Full store operator surface: 22 reads, 17 writes behind approval, and 4 destructive verbs behind approval cards. This includes typed, privacy-preserving customer-segment preview and creation for campaigns. Optional ambient ingest: store events flow into the brain with a daily digest and can trigger workflows (OAuth-connected stores only). Connect per store via OAuth or a pasted Admin API access token (`shpat_...`); each store is its own connector instance. Order history is limited to roughly the last 60 days until Shopify grants the app extended access; customer PII fields may be null until the protected-data review clears. |
@@ -158,7 +171,7 @@ work can retain or narrow its caller's access, never broaden it; if authority
 changes during a run, start a new request instead of retrying through another
 surface.
 
-For Gmail, Company Email (IMAP), and Assistant Email send/draft tools, this configured policy is authoritative once the separate action grant also admits the tool. Ask freezes the exact recipients, subject, body, and attachments for confirmation; Allow executes without that pause; Block refuses. A sensitivity label or audit classifier may annotate the approval/audit record but does not add a hidden veto after admission. The action can still fail for an objective reason such as an unreadable attachment, size limit, invalid sender, expired credential, or provider rejection.
+For Gmail, Company Email (IMAP), and Assistant Email send/draft tools, this configured policy applies to the selected enabled connection. Ask freezes the exact recipients, subject, body, and attachments for confirmation; Allow executes without that pause; Block refuses. A sensitivity label or audit classifier may annotate the approval/audit record but does not add a hidden veto after admission. The action can still fail for an objective reason such as an unreadable attachment, size limit, invalid sender, expired credential, or provider rejection.
 
 ### Tool policy matrix
 
@@ -169,12 +182,6 @@ Defaults by tool class, all overridable per assistant from the Tools tab:
 | Read | List events, search Notion, fetch a URL | Allow |
 | Write | Send email, create event, write a page | Ask |
 | Destructive | Delete event, archive thread, drop a row | Ask |
-
-## Write grants
-
-Separate from per-tool policy, each assistant carries a write-grant list per connector. A write or destructive connector tool runs only if the assistant's owner granted that specific action (for example `githubCreateIssue`) in Studio -> Assistants -> Tools. Grants bind every caller of the assistant the same way: team members, scheduled tasks, assistant-to-assistant calls, and API calls all get the same decision. A fresh assistant has no grants, so its connector write actions are refused until granted. Read tools are unaffected.
-
-A refused write returns an "action not granted" tool error naming the connector and action. Surface it to the user; only the assistant's owner can grant the action in Studio.
 
 ## Scheduled tasks
 
@@ -189,8 +196,7 @@ Scheduled tasks are timed jobs. They fire on a cron and run an assistant turn. W
 ## Notes for agents
 
 - A tool that is `Block` never runs, and write/destructive tools default to Ask, so a write action may pause for user confirmation before it executes. Do not assume a write succeeded until the confirmation resolves.
-- A connector write can also be refused with an "action not granted" error when the assistant lacks the write grant for that action. This is not a transient failure; retrying will not help. Tell the user which action needs granting in Studio -> Assistants -> Tools.
-- For an admitted email send/draft, do not invent a second confidentiality-policy refusal. Follow the configured grant and Allow/Ask/Block decision; report only objective execution failures returned by the tool.
+- For an admitted email send/draft, do not invent a second confidentiality-policy refusal. Follow the selected connection’s Allow/Ask/Block policy and report only objective execution failures returned by the tool.
 - Connector tools only exist after the service is connected in Studio -> Connectors and enabled for the assistant in its Tools tab. Never reference a connector tool that has not been connected.
 - On a selected-folder Google Drive connection, `googleDriveListFiles` searches Brian's active metadata catalog by file name and folder path. It does not run an account-wide Google full-text query, and reads outside the active folder snapshot are refused. Do not retry an out-of-scope file id; ask the workspace owner to update the Drive scope.
 - Workspace Files, Office, and Computer Use are built-in primitives and need no external account. Google Maps is a separate deployment-keyed read capability. Other tool-exposing connectors require OAuth or a personal access token.

@@ -43,6 +43,8 @@ Understand a pause, approve the intended action and inspect the outcome.
 
 **What to check:** Approval authorizes the named action; it does not guarantee success. Runs may consume credits and repeated runs can repeat external effects.
 
+When an assistant step reaches its tool-call limit, its closing reply reports the verified partial result and identifies the work still in progress. If Brian cannot verify the outcome, the reply says so. A work-in-progress reply ends that assistant call. Further work needs another invocation.
+
 ## Everyday workflow
 
 1. **Choose what starts the work.** Define the workflow in chat or the builder, then choose a manual, scheduled, webhook, or event trigger.

@@ -15,6 +15,8 @@ Slack, Discord, Microsoft Teams, Feishu/Lark and custom bridges require a resolv
 
 Provider-authenticated Stop/cancel can still stop an existing turn in its exact conversation scope during an identity outage. Slack edits can cancel only the matching original message. These recovery actions do not approve tools or start a new turn. Room admin approval uses the same current resolved actor as the turn, rather than a rejected or stale account link.
 
+Brian authorizes an attended reply to its original conversation when the turn starts. Text and progress stay on that account and thread. Reading additional sources, sending elsewhere, and starting a new turn each require the relevant access.
+
 ## Channels at a glance
 
 | Channel | Setup | Groups | Voice | Auth |
@@ -41,7 +43,7 @@ the source’s directory to the client’s Entra tenant before you sign in.
 
 Select a group chat and choose whether to import its available history. You can
 follow its sync status and stop future capture on the same page. Messages
-already in the archive remain searchable by their owner. You can archive a chat
+already in the archive remain searchable by their owner. Pasted screenshots use the chat permission. Images uploaded as files need delegated `Files.Read`; use **Reconnect** to add it to an existing sign-in. Image bytes are saved on the archive disk. You can archive a chat
 without adding a Teams bot. Use **Studio → Channels** when setting up the bot
 for conversations with Brian.
 
@@ -81,6 +83,8 @@ workspace members can read it; ordinary follow-ups use the earlier exchange,
 including after restart or same-bot reconnection. Brain capture starts off, and
 current attachment interpretation does not automatically file it. Explicit stops
 and held histories remain protected. Separate topics do not share context.
+
+In Studio → Channels → Conversation access, an owner or admin can set a Telegram group or topic to accept Confidential replies and classify newly authored plain text as Internal. An Internal assistant can then answer eligible new messages using the history it can read. Prior Confidential messages, embedded quotations, forwards and attachments keep their original protection. On an upgraded server, an existing approval can recover Internal for new plain text in a verified, previously working Internal conversation. The reply limit and access to earlier messages keep their existing protections. Studio handles recorder maintenance without asking a viewer to claim ownership or restore earlier chats. Personal calendar and email access still require separate authorization.
 
 On updated servers, `readChatHistory` starts with the recent retained messages
 before the incoming Telegram message and checks for the exact retained quote.
@@ -129,14 +133,21 @@ The channel sends proactive and scheduled messages, interactive confirmation car
 
 Interactive Feishu/Lark replies support streaming cards with a live tool-progress
 timeline. Grant `cardkit:card:write` and publish/approve the app version to enable
-CardKit. Without that permission, Brian falls back to editable rich-text posts.
-The final approved answer replaces the progress card; private reasoning and
+CardKit. If the tenant denies this permission, Brian sends the final reply directly.
+A configured processing reaction can acknowledge the request. With streaming enabled,
+the final approved answer replaces the progress card; private reasoning and
 speculative text preceding tool calls are never streamed. Long answers,
 attachments, and confirmation actions retain their normal follow-up delivery.
 
 Passive group ingestion is separate from chat replies. A tenant administrator must grant `im:message.group_msg`, subscribe and publish the app for all group messages, and approve the change. Then a workspace owner or admin enables individual observed groups in Studio -> Events. Nothing is ingested from a group until that per-group opt-in is present. Feishu uses the same routing, scheduled digest, Episode, and brain-extraction pipeline as Slack; addressed messages stay on the interactive chat path so they are not distilled twice.
 
 Brian matches a Feishu/Lark sender to their Use Brian account automatically when the Feishu email equals the sign-in email. This needs the app to hold a contact-read scope (`contact:contact.base:readonly` or `contact:contact:readonly_as_app`) and `contact:user.email:readonly`, published in a new app version; Studio -> Channels -> the Feishu channel shows workspace admins whether email matching is on and which scopes are missing. When the emails differ, open Settings -> Account -> Connected accounts -> Feishu / Lark (or the "You on this channel" section of the channel), generate a six-character code, and send it to Brian in Feishu/Lark. Until a sender is matched or connected, they are a guest: session history only, with no workspace access, tasks, or personal memory.
+
+In workspaces using Department permission model v2, a member who explicitly links
+Feishu or Lark can choose **Organization → Departments → Home department → Your home department**.
+A new private topic uses that department when both the account and the assistant
+have access. An existing topic keeps its saved department. If a chosen department
+is no longer available, review access before opening another topic.
 
 ## WhatsApp Cloud API
 
@@ -386,10 +397,11 @@ recording ownership is unavailable. Confirming recording ownership by itself
 does not restore old group context: Personal recording remains a private
 transcript destination, and its group replies use the current message only.
 
-The recorded owner can use **Studio → Channels → Group recording → Review group
-context** to preview an eligible legacy shared conversation. Review the exact
-bot, conversation/topic, original audience and eligible/excluded message counts
-before restoring. Recovery creates a new Work recording epoch and releases only
+The recording controls in Studio manage future capture. Brian automatically
+reconciles a previously approved recovery when its receipt still identifies the
+original recorder and the live Work destination. The authenticated recovery
+API supports explicit review of the bot, topic, audience and eligible messages.
+An approved source release creates a Work recording epoch and copies only
 provider-id-bearing, tool-free text into that epoch. The original held session
 is retained. Private sessions, tool rounds, attachment contents and messages
 without delivery evidence are not published into the group.
