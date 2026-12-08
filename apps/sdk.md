@@ -515,6 +515,14 @@ out of the relationship or revoking anchor access removes access; a relationship
 key does not gain an alternative child ID grant. Custom native relationship
 selectors and global qualification remain closed.
 
+## Destination-bound governed reads
+
+Advertise `boundedReads: 'labels_v1'` only when the source enforces the host's signed read intent. MCP supplies it at `params._meta['ub.source.v1']`. The HTTP read body contains the original business `input` and the same `_meta`. After verifying the exact request bytes, call `parseSourceReadIntent` and check every selected field's current labels with `sourceReadLabelsFit` before returning values. Honor the retention mode and ordinary actor and field permissions. Echo the bound's operation ID in `SourceEnvelope.readOperationId`. A denied or unprovable selection returns no business payload.
+
+The signed read bound includes the actor’s General and per-Department tiers. Use the SDK predicate for every selected field, including records carrying multiple Department labels.
+
+Known connector restrictions are enforced before remote discovery. A source without bounded-read support remains unavailable to governed reads in a destination-bound turn. For commands in these turns, a source that implements receipt-only output can declare `attendedActions.receiptOnly: true` and honor the signed `receiptOnly: true` intent. Return the durable receipt without business data. Without receipt-only support, a destination-bound conversation can only reconcile an earlier command.
+
 ## Attended source actions
 
 `ub.source.v1` capabilities may declare `attendedActions: { idempotencyMetadataKey }`
