@@ -29,6 +29,12 @@ internals stay private. An application-code update does not rewrite existing
 ingress configuration. Browser sign-in succeeds before the desktop's separate
 exchange, so verify the account opens in the app as well.
 
+To restrict Outpost sign-in by email domain, configure the API with
+`OUTPOST_AUTH_ALLOWED_EMAIL_DOMAINS=example.org,example.net`. List each
+permitted domain explicitly. For email codes, enable `OUTPOST_AUTH_EMAIL_ENABLED`
+on the API and authentication portal and configure an authenticated SMTP
+relay on the API that can deliver from `EMAIL_FROM_ADDRESS`.
+
 ## License
 
 AGPLv3, OSI- and FSF-approved open source with a network-copyleft clause: run a modified Use Brian core as a hosted service and you publish your changes. A commercial license is available for orgs that cannot accept AGPL. Every contributor signs a CLA.
