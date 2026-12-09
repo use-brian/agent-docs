@@ -622,6 +622,13 @@ returns `{records}` of authorized native file projections (`name`, `mimeType`,
 is projected and revalidated by the native owner. Private/unadmitted discovery
 metadata, storage locations and file bytes are never returned by this query.
 
+For known file IDs, successful authenticated context responses can advertise
+`get_files` in the comma-separated `X-Brian-Canonical-Capabilities` header.
+Send `{key:"get_files",input:{ids:[...]}}` with 1–100 file UUIDs. The response is
+`{records}` with the default exact file `get` projections in input order. If any
+file is unavailable or changes during the read, the batch returns HTTP 403.
+Use exact file `get` requests if the provider omits the capability.
+
 Canonical query `member_candidates` accepts the same bounded query/limit and
 returns `{members:[{record,displayName}]}`. `record` is the canonical native
 `workspace_member` ID-only projection. `displayName` comes separately from the
