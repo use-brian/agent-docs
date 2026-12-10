@@ -584,9 +584,11 @@ unrestricted; `[]` admits none. Preserve private-owner checks separately. Networ
 failures grant no authority; 401 requires renewing or reconnecting. A changed
 revision requires aborting or reauthorizing the pending operation.
 
-Use `?include=identity` when the signed-in account UI needs to display the name
-of the account bound to the service token. The response may then include
-`identity.displayName` outside the access revision. Email and avatar data are omitted.
+Use `?include=identity` to display the account bound to the service token.
+`identity.displayName` and `identity.avatarUrl` are independently optional.
+The avatar is an absolute HTTP(S) URL of at most 2,048 characters without
+credentials. The response omits `identity` when both fields are unavailable.
+Both fields are outside the access revision. The response omits email.
 
 Canonical Brian-owned CRM and Documents remain in Brian. Use POST
 `/:serviceId/canonical/query` with `{key:"get"|"query",input}` or
